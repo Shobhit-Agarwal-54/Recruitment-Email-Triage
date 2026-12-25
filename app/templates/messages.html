@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}All emails{% endblock %}
+{% block main %}
+<h1>All emails</h1>
+<table><tr><th>Sent</th><th>Subject</th><th>Read as</th><th>Status</th></tr>
+{% for m in messages %}<tr><td>{{ m.sent_at_utc|ist or "unknown" }}</td><td><a href="/messages/{{ m.id }}">{{ m.subject or "(no subject)" }}</a></td>
+<td>{% for e in (m.events or "").split(",") if e %}{{ e|event_name }}{{ ", " if not loop.last }}{% endfor %}</td><td>{{ m.status|status_name }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

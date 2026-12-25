@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Tasks</h1>
+{% if note %}<p class="note" role="status">{{ note }}</p>{% endif %}
+<form class="card" action="/upload" method="post" enctype="multipart/form-data">
+  <label>Add recruiter emails (.eml files) <input type="file" name="files" accept=".eml" multiple required></label>
+  <button>Upload</button>
+</form>
+{% for t in tasks %}
+<article class="card task">
+  <div class="when {% if t.deadline_utc|is_past %}past{% endif %}">{% if t.deadline_utc %}{{ t.deadline_utc|ist }}{% if t.deadline_utc|is_past %} (past){% endif %}{% else %}No deadline stated{% endif %}</div>
+  <div><strong>{{ t.company }}</strong>, {{ t.role or "role not stated" }}: {{ t.event|event_name }}</div>
+  {% if t.quote %}<blockquote>{{ t.quote }}</blockquote>{% endif %}
+  {% if t.warning %}<p class="warn">{{ t.warning }}. This task may be out of date.</p>{% endif %}
+  <a href="/messages/{{ t.message_id }}?item={{ t.id }}">See the email</a>
+  {% if t.history %}<span class="muted"> Replaces:
+    {% for h in t.history %}<a href="/messages/{{ h.message_id }}?item={{ h.id }}">{{ h.event|event_name }}{% if h.deadline_utc %}, was {{ h.deadline_utc|ist }}{% endif %}</a>{{ "; " if not loop.last }}{% endfor %}</span>{% endif %}
+</article>
+{% else %}<p>No tasks yet.</p>{% endfor %}
+{% endblock %}

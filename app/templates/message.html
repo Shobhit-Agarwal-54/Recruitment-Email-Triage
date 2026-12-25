@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ m.subject }}{% endblock %}
+{% block main %}
+<h1>{{ m.subject or "(no subject)" }}</h1>
+<p class="muted">From {{ m.sender }}, sent {{ m.sent_at_utc|ist or "at an unknown time" }}</p>
+{% for i in items %}
+<div class="card">{{ i.event|event_name }}: <strong>{{ i.company or "company not stated" }}</strong>, {{ i.role or "role not stated" }}{% if i.deadline_utc %}, {{ i.deadline_utc|ist }}{% endif %}
+ <span class="muted">(found by {{ i.extractor }})</span>
+ <a href="/messages/{{ m.id }}?item={{ i.id }}">Highlight</a>
+ <form class="inline" method="post" action="/items/{{ i.id }}/wrong"><button>This is wrong</button></form></div>
+{% endfor %}
+<pre class="card">{{ before }}{% if quote %}<mark>{{ quote }}</mark>{% endif %}{{ after }}</pre>
+{% endblock %}

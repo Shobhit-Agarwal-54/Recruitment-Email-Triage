@@ -1,0 +1,21 @@
+{
+  "numbers": {
+    "emails": 20,
+    "need_action": 15,
+    "missed": 0,
+    "false_alarms": 0,
+    "silent_guesses": 0,
+    "reviews": 2,
+    "llm_failed": 0,
+    "deadlines": 14,
+    "deadline_right": 14,
+    "deadline_wrong": 0,
+    "deadline_review": 0,
+    "items": 21,
+    "company": 21,
+    "role": 21,
+    "event": 21,
+    "cost_per_100": 0.0
+  },
+  "wrong": []
+}

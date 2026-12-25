@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Review Queue{% endblock %}
+{% block main %}
+<h1>Review Queue</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% for r in reviews %}
+<article class="card review">
+  <h2 style="font-size:1.1rem;margin:0">{{ r.subject or "(no subject)" }}</h2>
+  <p class="muted">From {{ r.sender }}, sent {{ r.sent_at_utc|ist or "at an unknown time" }}</p>
+  <p class="warn"><strong>Why:</strong> {{ r.reason }}</p>
+  <details><summary>Read the email</summary><pre>{{ r.body }}</pre></details>
+  {% if r.status == "llm_failed" %}<form method="post" action="/review/{{ r.id }}/retry"><button>Try the LLM again</button></form>{% endif %}
+  <form method="post" action="/review/{{ r.id }}">
+    <label>Company <input name="company" value="{{ r.company or '' }}"></label>
+    <label>Role <input name="role" value="{{ r.role or '' }}"></label>
+    <label>What is it? <select name="event">{% for e in events %}<option value="{{ e }}" {{ "selected" if e == r.event }}>{{ e|event_name }}</option>{% endfor %}</select></label>
+    <label>Deadline in IST {% if r.deadline_text %}<span class="muted">(email says: {{ r.deadline_text }})</span>{% endif %}
+      <input type="datetime-local" name="deadline_ist" value="{{ r.deadline_utc|ist_input }}"></label>
+    <label>Sentence from the email that proves it <textarea name="quote" rows="2">{{ r.quote or '' }}</textarea></label>
+    <button name="action" value="save">Save</button>
+    <button name="action" value="save_more">Save, then add another role</button>
+    <button name="action" value="dismiss">Nothing needed</button>
+  </form>
+</article>
+{% else %}<p>Nothing to review.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Tasks{% endblock %} - Email triage</title>
+<style>
+ body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:1rem;color:#1d2430;background:#f7f8fa}
+ nav{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center;padding-bottom:.8rem;border-bottom:1px solid #d5dae2}
+ nav .mode{margin-left:auto;color:#5a6474;font-size:.85rem}
+ a{color:#1d5fbf} h1{font-size:1.5rem}
+ .card{background:#fff;border:1px solid #d5dae2;border-radius:8px;padding:1rem;margin:.8rem 0}
+ .when{font-weight:600} .past{color:#8a4b00} .muted{color:#5a6474;font-size:.9rem}
+ .warn{background:#fff3d6;padding:.4rem .6rem;border-radius:6px} .error{background:#fde3e1;padding:.6rem;border-radius:6px}
+ .note{background:#e2f1e6;padding:.6rem;border-radius:6px}
+ blockquote{margin:.4rem 0;padding-left:.8rem;border-left:3px solid #9db7dd}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit} mark{background:#ffe58a}
+ label{display:block;margin:.5rem 0} input:not([type=file]),select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:.35rem}
+ button{font:inherit;padding:.35rem .8rem;cursor:pointer} table{width:100%;border-collapse:collapse} td,th{text-align:left;padding:.4rem;border-bottom:1px solid #d5dae2}
+ form.inline{display:inline}
+</style>
+</head>
+<body>
+<nav><a href="/">Tasks</a><a href="/review">Review Queue ({{ review_count }})</a><a href="/messages">All emails</a>
+<span class="mode">{{ mode }} mode, using {{ extractor }}</span></nav>
+{% block main %}{% endblock %}
+</body></html>
