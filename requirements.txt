@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+pydantic
+python-dotenv
+google-genai
+tzdata
+pytest
+httpx
+pytest-playwright

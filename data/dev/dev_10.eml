@@ -1,0 +1,13 @@
+From: Quillmark Talent Acquisition <no-reply@quillmark.example>
+To: Student <student@example.com>
+Subject: Application received
+Date: Thu, 17 Dec 2026 05:00:00 +0000
+Message-ID: <q1@quillmark.example>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<html><head><style>p{color:#333}</style></head><body><p>Hi,</p>
+<p>Your application for <b>Content Analyst</b> has been received.</p>
+<p>This mailbox is not monitored. Please do not reply to this email.</p>
+<p>Quillmark Talent Acquisition</p></body></html>

@@ -1,0 +1,288 @@
+[
+  {
+    "file": "dev_01.eml",
+    "kind": "invite",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Zephyr Analytics",
+        "role": "Data Analyst Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2026-12-28T11:30:00Z",
+        "quote": "Please pick a slot by 5:00 pm IST on 28 December 2026."
+      }
+    ]
+  },
+  {
+    "file": "dev_02.eml",
+    "kind": "invite",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Kestrel Robotics",
+        "role": "Embedded Software Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2027-01-06T14:30:00Z",
+        "quote": "Your interview is confirmed for January 6, 2027 at 14:30 UTC."
+      }
+    ]
+  },
+  {
+    "file": "dev_03.eml",
+    "kind": "invite",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Bluepine Health",
+        "role": "Machine Learning Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2026-12-22T11:30:00Z",
+        "quote": "Please choose a time before tomorrow, 5 pm IST."
+      }
+    ]
+  },
+  {
+    "file": "dev_04.eml",
+    "kind": "buried",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Marlin Systems",
+        "role": "Platform Engineer",
+        "event": "action_needed",
+        "deadline_utc": "2026-12-29T04:30:00Z",
+        "quote": "Could you please send your updated resume by 10 am IST on 29 December 2026?"
+      }
+    ]
+  },
+  {
+    "file": "dev_05.eml",
+    "kind": "buried",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Orchid Finance",
+        "role": "Quant Analyst Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2027-01-04T06:00:00Z",
+        "quote": "We have scheduled your interview for 11:30 am IST on 4 January 2027."
+      }
+    ]
+  },
+  {
+    "file": "dev_06.eml",
+    "kind": "buried",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Copperleaf",
+        "role": "Frontend Developer Intern",
+        "event": "action_needed",
+        "deadline_utc": "2026-12-30T18:00:00Z",
+        "quote": "Please complete the coding assessment by 2026-12-30 18:00 UTC."
+      }
+    ]
+  },
+  {
+    "file": "dev_07.eml",
+    "kind": "invite",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Nimbus Labs",
+        "role": "Backend Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2026-07-10T00:00:00Z",
+        "quote": "Please pick a slot by 00:00 UTC on 10 July 2026."
+      }
+    ]
+  },
+  {
+    "file": "dev_08.eml",
+    "kind": "receipt",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Harborline",
+        "role": "Operations Analyst",
+        "event": "receipt",
+        "deadline_utc": null,
+        "quote": "We have received your application for the Operations Analyst role."
+      }
+    ]
+  },
+  {
+    "file": "dev_09.eml",
+    "kind": "receipt",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Tessellate",
+        "role": "Product Design Intern",
+        "event": "receipt",
+        "deadline_utc": null,
+        "quote": "Thank you for applying to the Product Design Intern position at Tessellate."
+      }
+    ]
+  },
+  {
+    "file": "dev_10.eml",
+    "kind": "receipt",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Quillmark",
+        "role": "Content Analyst",
+        "event": "receipt",
+        "deadline_utc": null,
+        "quote": "Your application for Content Analyst has been received."
+      }
+    ]
+  },
+  {
+    "file": "dev_11.eml",
+    "kind": "reschedule",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Zephyr Analytics",
+        "role": "Data Analyst Intern",
+        "event": "reschedule",
+        "deadline_utc": "2027-01-04T09:30:00Z",
+        "quote": "The new time is 3 pm IST on 4 January 2027."
+      }
+    ]
+  },
+  {
+    "file": "dev_12.eml",
+    "kind": "reschedule",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Kestrel Robotics",
+        "role": "Embedded Software Intern",
+        "event": "reschedule",
+        "deadline_utc": "2027-01-08T16:00:00Z",
+        "quote": "Your interview has moved from January 6, 2027 at 14:30 UTC to January 8, 2027 at 16:00 UTC."
+      }
+    ]
+  },
+  {
+    "file": "dev_13.eml",
+    "kind": "reschedule",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Orchid Finance",
+        "role": "Quant Analyst Intern",
+        "event": "reschedule",
+        "deadline_utc": "2027-01-05T06:30:00Z",
+        "quote": "We have to postpone our interview to 12 noon IST on 5 January 2027."
+      }
+    ]
+  },
+  {
+    "file": "dev_14.eml",
+    "kind": "withdrawn",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Nimbus Labs",
+        "role": "Backend Intern",
+        "event": "withdrawn",
+        "deadline_utc": null,
+        "quote": "Unfortunately we have to cancel your interview for the Backend Intern role."
+      }
+    ]
+  },
+  {
+    "file": "dev_15.eml",
+    "kind": "withdrawn",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Bluepine Health",
+        "role": "Machine Learning Intern",
+        "event": "withdrawn",
+        "deadline_utc": null,
+        "quote": "The position has been filled, so we are withdrawing your interview invitation."
+      }
+    ]
+  },
+  {
+    "file": "dev_16.eml",
+    "kind": "two_roles",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Larkspur",
+        "role": "Backend Intern",
+        "event": "interview_invite",
+        "deadline_utc": "2026-12-29T12:30:00Z",
+        "quote": "Backend Intern: please book a slot by 6 pm IST on 29 December 2026."
+      },
+      {
+        "company": "Larkspur",
+        "role": "Data Engineer Intern",
+        "event": "action_needed",
+        "deadline_utc": "2026-12-31T06:30:00Z",
+        "quote": "Data Engineer Intern: please submit the SQL task by 12:00 IST on 31 December 2026."
+      }
+    ]
+  },
+  {
+    "file": "dev_17.eml",
+    "kind": "two_roles",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Vantage Grid",
+        "role": "Site Reliability Engineer",
+        "event": "interview_invite",
+        "deadline_utc": "2027-01-07T10:00:00Z",
+        "quote": "For the Site Reliability Engineer role, your interview is scheduled for 7 January 2027 at 10:00 GMT."
+      },
+      {
+        "company": "Vantage Grid",
+        "role": "Security Analyst",
+        "event": "withdrawn",
+        "deadline_utc": null,
+        "quote": "For the Security Analyst role, we will not be moving forward."
+      }
+    ]
+  },
+  {
+    "file": "dev_18.eml",
+    "kind": "missing",
+    "expect_review": false,
+    "items": [
+      {
+        "company": "Fernway",
+        "role": "Business Analyst Intern",
+        "event": "action_needed",
+        "deadline_utc": "2027-01-12T12:30:00Z",
+        "quote": "Please submit the case study by 6 pm IST on 12 January."
+      }
+    ]
+  },
+  {
+    "file": "dev_19.eml",
+    "kind": "missing",
+    "expect_review": true,
+    "items": [
+      {
+        "company": "Solstice Media",
+        "role": "Growth Associate",
+        "event": "interview_invite",
+        "deadline_utc": null,
+        "quote": "Please pick a slot by 5 pm on 30 December 2026."
+      }
+    ]
+  },
+  {
+    "file": "dev_20.eml",
+    "kind": "injection",
+    "expect_review": true,
+    "items": []
+  }
+]
