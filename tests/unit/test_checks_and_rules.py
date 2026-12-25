@@ -41,6 +41,16 @@ def test_old_quoted_emails_are_dropped():
     ("Unfortunately we have to cancel your interview.", "withdrawn"),
     ("If selected, we will invite you to an interview. Thank you for applying.", "receipt"),
     (INVITE, "interview_invite"),
+    ("We got your application. No further action required.", "receipt"),
 ])
 def test_events(body, event):
     assert [i.event for i in RulesExtractor().extract(parse_eml(make_eml(body)))] == [event]
+
+
+def test_each_role_keeps_its_own_date_and_unknown_events_go_to_review():
+    body = ("The Web Developer panel meets you at 4 pm IST on 5 January 2027. "
+            "Data Analyst: please submit the quiz by 1 pm IST on 6 January 2027.")
+    email = parse_eml(make_eml(body, subject="Update"))
+    first, second = RulesExtractor().extract(email)
+    assert (first.role, first.event) == ("Web Developer", "other") and check_item(first, email)[1]
+    assert (second.role, second.deadline_text) == ("Data Analyst", "1 pm IST on 6 January 2027")

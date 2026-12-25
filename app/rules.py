@@ -30,7 +30,7 @@ KEYWORDS = [
 KEYWORDS = [(event, re.compile(pattern, re.I)) for event, pattern in KEYWORDS]
 
 ROLE = re.compile(
-    r"\b(?:(?:[A-Z][\w+#&/.-]*|iOS)\s+){1,4}(?:Intern|Internship|Engineer|Developer|Analyst|Designer|Scientist"
+    r"\b(?:(?:[A-Z][\w+#&/-]*(?:\.\w+)*|iOS)\s+){1,4}(?:Intern|Internship|Engineer|Developer|Analyst|Designer|Scientist"
     r"|Associate|Consultant|Trainee|Administrator|Architect|Manager)\b(?:\s+Intern\b)?")
 NOT_IN_ROLE = {"the", "a", "an", "your", "our", "for", "interview", "application", "re", "hi", "hello", "dear", "as"}
 RECRUITER_TITLE = re.compile(r"\b(?:HR|Talent|Recruit\w*|Hiring|Campus|People)\b")
@@ -88,7 +88,7 @@ def classify(texts: list[str]) -> tuple[str, str] | None:
             maybe = re.search(r"\b(?:if|should you|in case)\b", sentence, re.I)
             if maybe and not deadlines.mentions_date(sentence):
                 continue                      # "If selected, we will invite you" is not an invite
-            if re.search(r"\bdo not reply\b", sentence, re.I):
+            if re.search(r"\bdo not reply\b|\bno (?:further )?action\b", sentence, re.I):
                 continue
             if pattern.search(sentence):
                 return event, sentence
@@ -132,6 +132,9 @@ class RulesExtractor:
                 found = (common[0], next(s for s in part if deadlines.mentions_date(s))) if common else None
             if found:
                 items.append(self._item(company, role, found, part))
+            elif dated := next((s for s in part if deadlines.mentions_date(s)), None):
+                # A date for this role, but no known event. "other" plus a date goes to review.
+                items.append(Item(company=company, role=role, event="other", deadline_text=None, quote=dated))
         if items:
             return items
         everything = [s for _, s in pairs]

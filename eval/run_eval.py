@@ -119,6 +119,9 @@ def write_scorecard() -> str:
         if not results:
             text.append("Not run yet.")
             continue
+        if part == "final":
+            text += ["Scored on the frozen code (git tag `eval-freeze-rules` or `eval-freeze-llm`). "
+                     "Later fixes do not change these numbers.", ""]
         text.append(table(results))
         for name in ("rules", "llm"):
             if name not in results:

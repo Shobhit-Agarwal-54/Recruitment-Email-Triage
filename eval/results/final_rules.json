@@ -1,0 +1,82 @@
+{
+  "numbers": {
+    "emails": 10,
+    "need_action": 7,
+    "missed": 1,
+    "false_alarms": 1,
+    "silent_guesses": 0,
+    "reviews": 7,
+    "llm_failed": 0,
+    "deadlines": 6,
+    "deadline_right": 1,
+    "deadline_wrong": 2,
+    "deadline_review": 3,
+    "items": 10,
+    "company": 4,
+    "role": 4,
+    "event": 2,
+    "cost_per_100": 0.0
+  },
+  "wrong": [
+    [
+      "locked_02.eml",
+      "sent to review",
+      "The rules extractor found nothing it was sure about"
+    ],
+    [
+      "locked_03.eml",
+      "sent to review",
+      "The rules extractor found nothing it was sure about"
+    ],
+    [
+      "locked_04.eml",
+      "false alarm",
+      "No action is needed from you right now."
+    ],
+    [
+      "locked_04.eml",
+      "wrong event",
+      "got 'action_needed', want 'receipt'"
+    ],
+    [
+      "locked_05.eml",
+      "sent to review",
+      "The rules extractor found nothing it was sure about"
+    ],
+    [
+      "locked_06.eml",
+      "sent to review",
+      "The rules extractor found nothing it was sure about"
+    ],
+    [
+      "locked_07.eml",
+      "sent to review",
+      "The rules extractor found nothing it was sure about"
+    ],
+    [
+      "locked_08.eml",
+      "wrong event",
+      "got 'action_needed', want 'interview_invite'"
+    ],
+    [
+      "locked_08.eml",
+      "wrong deadline",
+      "got 2027-01-02T14:30:00Z, want 2026-12-30T05:30:00Z"
+    ],
+    [
+      "locked_08.eml",
+      "missed",
+      "Granite Peak, QA Engineer Intern"
+    ],
+    [
+      "locked_08.eml",
+      "wrong deadline",
+      "got None, want 2027-01-02T14:30:00Z"
+    ],
+    [
+      "locked_08.eml",
+      "item not found",
+      "Granite Peak, QA Engineer Intern, action_needed"
+    ]
+  ]
+}
